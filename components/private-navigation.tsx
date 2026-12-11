@@ -6,6 +6,7 @@ import {
   Bot,
   ClipboardCheck,
   Factory,
+  House,
   LayoutDashboard,
   Menu,
   PackageSearch,
@@ -97,7 +98,16 @@ export function PrivateNavigation({ email }: { email: string }) {
             <p className="mb-3 truncate font-mono text-xs text-industrial-200">
               {email}
             </p>
-            <LogoutButton />
+            <div className="flex flex-col gap-2">
+              <Link
+                href="/"
+                className="flex min-h-11 items-center gap-3 border border-white/20 px-3 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
+              >
+                <House className="h-5 w-5" />
+                Página principal
+              </Link>
+              <LogoutButton />
+            </div>
           </div>
         </div>
       )}
@@ -116,7 +126,14 @@ export function PrivateNavigation({ email }: { email: string }) {
           <p className="mb-3 truncate px-3 font-mono text-xs text-industrial-200">
             {email}
           </p>
-          <div className="px-3">
+          <div className="flex flex-col gap-2 px-3">
+            <Link
+              href="/"
+              className="flex min-h-11 items-center gap-3 border border-white/20 px-3 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
+            >
+              <House className="h-5 w-5" />
+              Página principal
+            </Link>
             <LogoutButton />
           </div>
         </div>
