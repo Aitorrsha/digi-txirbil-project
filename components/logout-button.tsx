@@ -13,5 +13,13 @@ export function LogoutButton() {
     router.push("/auth/login");
   };
 
-  return <Button onClick={logout}>Cerrar sesión</Button>;
+  return (
+    <Button
+      onClick={logout}
+      variant="outline"
+      className="border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white"
+    >
+      Cerrar sesión
+    </Button>
+  );
 }

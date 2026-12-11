@@ -8,24 +8,20 @@ import {
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-sm">
-        <div className="flex flex-col gap-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-2xl">
-                Thank you for signing up!
-              </CardTitle>
-              <CardDescription>Check your email to confirm</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">
-                You&apos;ve successfully signed up. Please check your email to
-                confirm your account before signing in.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
+    <div className="w-full max-w-md">
+      <div className="flex flex-col gap-6">
+        <Card className="border-industrial-200 shadow-xl dark:border-white/10">
+          <CardHeader>
+            <CardTitle className="text-2xl">Cuenta creada correctamente</CardTitle>
+            <CardDescription>Revisa tu correo electrónico</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm leading-6 text-muted-foreground">
+              Hemos enviado un enlace de confirmación. Abre el correo y confirma
+              tu cuenta antes de iniciar sesión.
+            </p>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );

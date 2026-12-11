@@ -12,7 +12,16 @@
 ---
 
 ## 1. Qué es
-_En 3–4 líneas: qué problema de TXIRBIL resuelve tu plataforma y para quién._
+TXIRBIL Planta 4.0 es una plataforma web para digitalizar la gestión de
+producción, calidad y mantenimiento de TXIRBIL Mecanizados S.L., un taller
+de mecanizado de precisión. Sustituye el registro en papel y Excel por un
+flujo único y seguro para dirección, calidad, operarios y clientes.
+
+La aplicación ofrece una zona pública corporativa, acceso autenticado por
+roles y una base preparada para paneles de analítica, órdenes de fabricación,
+partes, incidencias y asistencia con IA. Está construida con Next.js App
+Router, TypeScript, React, Tailwind CSS y componentes de shadcn/ui, con
+Supabase como plataforma de autenticación y datos.
 
 ## 2. Funcionalidades
 _Marca lo que está terminado y añade capturas en `docs/capturas/`._
@@ -27,7 +36,42 @@ _Marca lo que está terminado y añade capturas en `docs/capturas/`._
 - [ ] Aviso legal, privacidad y cookies
 
 ## 3. Arquitectura
-_Dibuja (puede ser una imagen) quién habla con quién: navegador, Vercel (Next.js), Supabase (base de datos + Auth) y Gemini (IA). Indica dónde están guardadas las claves._
+```mermaid
+flowchart LR
+    usuario["Usuario de planta"] --> navegador["Navegador"]
+
+    subgraph next["Next.js App Router"]
+        publica["Zona pública"]
+        privada["Zona privada"]
+        servidor["Rutas y componentes de servidor"]
+    end
+
+    navegador --> publica
+    navegador --> privada
+    privada --> servidor
+    publica --> servidor
+
+    subgraph supabase["Supabase"]
+        auth["Autenticación"]
+        datos[("Base de datos con RLS")]
+    end
+
+    servidor --> auth
+    servidor --> datos
+
+    subgraph ia["Módulo futuro de IA"]
+        asistente["Asistente de planta"]
+        gemini["Google Gemini"]
+    end
+
+    servidor --> asistente
+    asistente --> gemini
+    asistente --> datos
+
+    secretos["Variables de entorno en Vercel y .env.local"]
+    secretos -.-> servidor
+    secretos -.-> asistente
+```
 
 ## 4. Datos y analítica
 _Tablas usadas, KPI calculados y las 3 conclusiones de negocio más importantes que has descubierto._

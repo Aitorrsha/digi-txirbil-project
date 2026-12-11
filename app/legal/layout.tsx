@@ -7,9 +7,9 @@ export default function LegalLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="flex min-h-screen flex-col bg-[#f5f3ec] text-slate-950 dark:bg-[#101318] dark:text-slate-100">
+    <div className="flex min-h-screen flex-col bg-industrial-50 text-industrial-900 dark:bg-industrial-900 dark:text-white">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[1440px] flex-1 px-5 py-20 sm:px-8 lg:px-14">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-5 py-20 sm:px-8 lg:px-8">
         {children}
       </main>
       <SiteFooter />

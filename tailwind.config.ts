@@ -11,6 +11,10 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-inter)", "sans-serif"],
+        mono: ["var(--font-jetbrains-mono)", "monospace"],
+      },
       colors: {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
@@ -37,6 +41,19 @@ export default {
         accent: {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
+        },
+        industrial: {
+          50: "#F8FAFC",
+          100: "#F1F5F9",
+          200: "#E2E8F0",
+          700: "#334155",
+          800: "#1E293B",
+          900: "#0F172A",
+        },
+        viruta: {
+          500: "#F97316",
+          600: "#EA580C",
+          700: "#C2410C",
         },
         destructive: {
           DEFAULT: "hsl(var(--destructive))",

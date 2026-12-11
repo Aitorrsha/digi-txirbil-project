@@ -1,8 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { InfoIcon } from "lucide-react";
+import { ProtectedPageHeader } from "@/components/protected-page-header";
 
-// PANEL PROVISIONAL – aquí irá el panel de control (Sprint 4).
 export default async function ProtectedPage() {
   const supabase = await createClient();
   const { data, error } = await supabase.auth.getClaims();
@@ -11,18 +10,19 @@ export default async function ProtectedPage() {
   }
 
   return (
-    <div className="flex flex-col gap-8">
-      <div className="bg-accent text-sm p-3 px-5 rounded-md flex gap-3 items-center">
-        <InfoIcon size="16" strokeWidth={2} />
-        Zona privada: solo la ven usuarios que han iniciado sesión.
-      </div>
-      <div>
-        <h1 className="font-bold text-2xl mb-2">Panel de planta</h1>
-        <p className="text-muted-foreground">
-          Sesión iniciada como <strong>{String(data.claims.email ?? "")}</strong>.
-          Este panel está en construcción.
+    <div className="space-y-8">
+      <ProtectedPageHeader
+        title="Panel de control"
+        description="Consulta la información principal de producción, calidad y mantenimiento desde una vista central."
+      />
+      <section
+        aria-label="Contenido del panel de control"
+        className="min-h-72 border border-dashed border-industrial-200 bg-white p-6 dark:border-white/15 dark:bg-industrial-800"
+      >
+        <p className="font-mono text-xs uppercase tracking-[0.16em] text-industrial-700 dark:text-industrial-200">
+          Módulo en preparación
         </p>
-      </div>
+      </section>
     </div>
   );
 }
