@@ -1,326 +1,384 @@
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
+  ArrowDownRight,
   ArrowRight,
-  BadgeCheck,
   Boxes,
-  Cog,
+  CheckCircle2,
   Factory,
   Gauge,
   Layers3,
+  ScanLine,
   ShieldCheck,
   Sparkles,
+  TimerReset,
   Wrench,
 } from "lucide-react";
 import Link from "next/link";
 
+const capacidades = [
+  {
+    numero: "01",
+    titulo: "Producción",
+    texto: "Partes de turno claros, rápidos y siempre disponibles.",
+    icono: Factory,
+    clase: "bg-[#dfff55] text-slate-950",
+  },
+  {
+    numero: "02",
+    titulo: "Calidad",
+    texto: "Inspecciones trazables y controles sin papel.",
+    icono: ShieldCheck,
+    clase: "bg-[#ff7a45] text-slate-950",
+  },
+  {
+    numero: "03",
+    titulo: "Mantenimiento",
+    texto: "Historial técnico para anticipar las averías.",
+    icono: Wrench,
+    clase: "bg-[#4e67ff] text-white",
+  },
+  {
+    numero: "04",
+    titulo: "Decisiones",
+    texto: "Datos ordenados para ver qué ocurre en la planta.",
+    icono: Gauge,
+    clase: "bg-slate-950 text-white dark:bg-white dark:text-slate-950",
+  },
+];
+
 const sectores = [
   {
     nombre: "Eólico",
-    descripcion: "Componentes resistentes para energía renovable.",
+    detalle: "Energía renovable",
     icono: Gauge,
-    color: "text-cyan-600 dark:text-cyan-300",
-    fondo: "bg-cyan-50 dark:bg-cyan-950/40",
   },
   {
     nombre: "Ferrocarril",
-    descripcion: "Piezas precisas para movilidad segura.",
+    detalle: "Movilidad segura",
     icono: Layers3,
-    color: "text-blue-600 dark:text-blue-300",
-    fondo: "bg-blue-50 dark:bg-blue-950/40",
   },
   {
     nombre: "Aeronáutica",
-    descripcion: "Mecanizado exigente con trazabilidad total.",
-    icono: ShieldCheck,
-    color: "text-violet-600 dark:text-violet-300",
-    fondo: "bg-violet-50 dark:bg-violet-950/40",
+    detalle: "Alta exigencia",
+    icono: ScanLine,
   },
   {
-    nombre: "Hidráulica y sanitaria",
-    descripcion: "Fabricación fiable para aplicaciones críticas.",
+    nombre: "Hidráulica",
+    detalle: "Aplicaciones críticas",
     icono: Boxes,
-    color: "text-orange-600 dark:text-orange-300",
-    fondo: "bg-orange-50 dark:bg-orange-950/40",
   },
 ];
 
 const maquinas = [
-  ["TC-01", "Torno CNC 2 ejes", "2012", "45 €/h"],
-  ["TC-02", "Torno CNC con herramienta motorizada", "2019", "55 €/h"],
-  ["TC-03", "Torno CNC de cabezal móvil", "2021", "60 €/h"],
-  ["CM-01", "Centro vertical 3 ejes", "2015", "50 €/h"],
-  ["CM-02", "Centro vertical 3 ejes", "2020", "55 €/h"],
-  ["CM-03", "Centro de mecanizado 5 ejes", "2009", "85 €/h"],
-  ["RE-01", "Rectificadora cilíndrica CNC", "2014", "60 €/h"],
-  ["FC-01", "Fresadora convencional", "1998", "35 €/h"],
+  ["TC-01", "Torno 2 ejes", "2012"],
+  ["TC-02", "Torno motorizado", "2019"],
+  ["TC-03", "Cabezal móvil", "2021"],
+  ["CM-01", "Centro 3 ejes", "2015"],
+  ["CM-02", "Centro 3 ejes", "2020"],
+  ["CM-03", "Centro 5 ejes", "2009"],
+  ["RE-01", "Rectificadora", "2014"],
+  ["FC-01", "Fresadora", "1998"],
 ];
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-hidden bg-background">
+    <main className="min-h-screen overflow-hidden bg-[#f5f3ec] text-slate-950 dark:bg-[#101318] dark:text-slate-100">
       <SiteHeader />
 
-      <section className="relative isolate">
-        <div className="absolute inset-0 -z-20 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-[size:42px_42px] opacity-50" />
-        <div className="absolute left-[8%] top-20 -z-10 h-72 w-72 rounded-full bg-cyan-400/20 blur-3xl dark:bg-cyan-500/10" />
-        <div className="absolute right-[6%] top-52 -z-10 h-80 w-80 rounded-full bg-orange-400/20 blur-3xl dark:bg-orange-500/10" />
+      <section className="relative border-b border-slate-950/15 dark:border-white/15">
+        <div className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,rgba(15,23,42,.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,.12)_1px,transparent_1px)] [background-size:48px_48px] dark:[background-image:linear-gradient(to_right,rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.08)_1px,transparent_1px)]" />
 
-        <div className="mx-auto grid min-h-[690px] w-full max-w-7xl items-center gap-14 px-5 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
-          <div className="max-w-3xl">
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-50 px-4 py-2 text-sm font-semibold text-cyan-800 dark:bg-cyan-950/50 dark:text-cyan-200">
-              <Sparkles className="h-4 w-4" />
-              Mecanizado de precisión desde 1994
+        <div className="relative mx-auto grid min-h-[710px] max-w-[1440px] lg:grid-cols-[1.08fr_0.92fr]">
+          <div className="flex flex-col justify-between px-5 py-16 sm:px-8 lg:px-14 lg:py-20 xl:px-20">
+            <div>
+              <div className="inline-flex items-center gap-2 border-l-4 border-[#ff7a45] pl-3 text-xs font-bold uppercase tracking-[0.22em] text-slate-600 dark:text-slate-300">
+                <Sparkles className="h-4 w-4 text-[#ff7a45]" />
+                Mecanizado de precisión · Bizkaia
+              </div>
+              <h1 className="mt-8 max-w-3xl text-[clamp(3.5rem,8vw,7.4rem)] font-black leading-[0.84] tracking-[-0.07em]">
+                Del plano
+                <span className="block text-[#4e67ff]">a la decisión.</span>
+              </h1>
+              <p className="mt-8 max-w-xl text-lg leading-8 text-slate-600 dark:text-slate-300 sm:text-xl">
+                TXIRBIL Planta 4.0 convierte la actividad de taller en
+                información clara para producir mejor, actuar antes y aprender
+                cada día.
+              </p>
             </div>
-            <h1 className="text-balance text-5xl font-black leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-              La planta conectada,
-              <span className="block bg-gradient-to-r from-cyan-600 via-blue-600 to-violet-600 bg-clip-text text-transparent">
-                cada dato cuenta.
-              </span>
-            </h1>
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">
-              TXIRBIL Planta 4.0 reúne producción, calidad y mantenimiento en
-              una sola herramienta para tomar decisiones rápidas y acertadas.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+
+            <div className="mt-12 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/protected"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-slate-950 px-6 py-3 font-bold text-white shadow-lg shadow-slate-950/20 transition hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"
+                className="group inline-flex min-h-14 items-center justify-between gap-8 bg-slate-950 px-6 py-4 font-bold text-white transition hover:bg-[#4e67ff] dark:bg-[#dfff55] dark:text-slate-950 dark:hover:bg-white"
               >
                 Acceso a planta
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
-              <Link
-                href="#quienes-somos"
-                className="inline-flex min-h-12 items-center justify-center rounded-xl border border-border bg-background/80 px-6 py-3 font-bold backdrop-blur transition hover:border-cyan-500 hover:text-cyan-700 dark:hover:text-cyan-300"
+              <a
+                href="#planta"
+                className="inline-flex min-h-14 items-center justify-center gap-2 border border-slate-950/30 px-6 py-4 font-bold transition hover:border-slate-950 hover:bg-white/50 dark:border-white/30 dark:hover:border-white dark:hover:bg-white/10"
               >
-                Conoce TXIRBIL
-              </Link>
-            </div>
-            <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm font-medium text-muted-foreground">
-              <span className="flex items-center gap-2">
-                <BadgeCheck className="h-5 w-5 text-emerald-500" />
-                ISO 9001
-              </span>
-              <span className="flex items-center gap-2">
-                <BadgeCheck className="h-5 w-5 text-emerald-500" />
-                Datos en tiempo real
-              </span>
-              <span className="flex items-center gap-2">
-                <BadgeCheck className="h-5 w-5 text-emerald-500" />
-                Acceso por rol
-              </span>
+                Ver cómo funciona
+                <ArrowDownRight className="h-5 w-5" />
+              </a>
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-lg lg:mx-0 lg:ml-auto">
-            <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-br from-cyan-400/25 via-blue-400/10 to-orange-400/25 blur-xl" />
-            <div className="overflow-hidden rounded-[2rem] border border-white/60 bg-slate-950 shadow-2xl shadow-slate-900/30 dark:border-slate-700">
-              <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
-                <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                </div>
-                <span className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">
-                  Estado de planta
+          <div className="relative min-h-[560px] overflow-hidden bg-slate-950 p-5 sm:p-8 lg:min-h-full lg:p-10">
+            <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full border-[42px] border-[#4e67ff]/30" />
+            <div className="absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-[#ff7a45]/15 blur-2xl" />
+
+            <div className="relative flex h-full flex-col justify-between">
+              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-[0.18em] text-slate-400">
+                <span>Vista de plataforma</span>
+                <span className="flex items-center gap-2 text-[#dfff55]">
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-[#dfff55]" />
+                  Sistema listo
                 </span>
               </div>
-              <div className="p-6 sm:p-8">
-                <div className="mb-8 flex items-start justify-between">
+
+              <div className="my-10 grid grid-cols-2 gap-3">
+                <div className="col-span-2 border border-white/15 bg-white/[0.05] p-6">
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.18em] text-slate-400">
+                        Centro de operación
+                      </p>
+                      <p className="mt-2 text-2xl font-bold text-white">
+                        La planta, organizada
+                      </p>
+                    </div>
+                    <div className="bg-[#dfff55] p-3 text-slate-950">
+                      <Factory className="h-6 w-6" />
+                    </div>
+                  </div>
+                  <div className="mt-8 h-2 bg-white/10">
+                    <div className="h-full w-[72%] bg-[#dfff55]" />
+                  </div>
+                  <div className="mt-3 flex justify-between text-xs text-slate-400">
+                    <span>Información centralizada</span>
+                    <span>72%</span>
+                  </div>
+                </div>
+
+                <div className="bg-[#4e67ff] p-5 text-white">
+                  <p className="text-4xl font-black">08</p>
+                  <p className="mt-8 text-xs uppercase tracking-[0.16em] text-white/70">
+                    Máquinas
+                  </p>
+                </div>
+                <div className="bg-[#ff7a45] p-5 text-slate-950">
+                  <p className="text-4xl font-black">03</p>
+                  <p className="mt-8 text-xs uppercase tracking-[0.16em] text-slate-800">
+                    Turnos
+                  </p>
+                </div>
+
+                <div className="col-span-2 flex items-center gap-4 border border-white/15 p-5">
+                  <TimerReset className="h-8 w-8 text-[#dfff55]" />
                   <div>
-                    <p className="text-sm text-slate-400">Operación actual</p>
-                    <p className="mt-1 text-2xl font-bold text-white">
-                      Producción activa
+                    <p className="font-bold text-white">Menos espera</p>
+                    <p className="mt-1 text-sm text-slate-400">
+                      Datos disponibles cuando el equipo los necesita.
                     </p>
                   </div>
-                  <div className="rounded-full bg-emerald-400/15 p-3 text-emerald-300">
-                    <Factory className="h-7 w-7" />
-                  </div>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl bg-white/[0.06] p-4">
-                    <p className="text-xs uppercase tracking-wider text-slate-400">
-                      Máquinas
-                    </p>
-                    <p className="mt-2 text-3xl font-bold text-cyan-300">8</p>
-                    <p className="mt-1 text-xs text-slate-400">Conectadas</p>
-                  </div>
-                  <div className="rounded-2xl bg-white/[0.06] p-4">
-                    <p className="text-xs uppercase tracking-wider text-slate-400">
-                      Turnos
-                    </p>
-                    <p className="mt-2 text-3xl font-bold text-orange-300">3</p>
-                    <p className="mt-1 text-xs text-slate-400">Operativos</p>
-                  </div>
-                </div>
-                <div className="mt-3 rounded-2xl border border-cyan-400/20 bg-cyan-400/[0.07] p-5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-slate-200">
-                      Seguimiento digital
-                    </span>
-                    <span className="text-sm font-bold text-cyan-300">
-                      En tiempo real
-                    </span>
-                  </div>
-                  <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-800">
-                    <div className="h-full w-[84%] rounded-full bg-gradient-to-r from-cyan-400 to-blue-500" />
-                  </div>
-                  <div className="mt-4 flex items-center gap-2 text-xs text-slate-400">
-                    <Cog className="h-4 w-4 animate-[spin_8s_linear_infinite]" />
-                    Producción · Calidad · Mantenimiento
-                  </div>
-                </div>
+              </div>
+
+              <div className="grid grid-cols-3 border-t border-white/15 pt-5 text-center text-[10px] uppercase tracking-[0.16em] text-slate-500 sm:text-xs">
+                <span>Producción</span>
+                <span>Calidad</span>
+                <span>Mantenimiento</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="quienes-somos" className="border-y bg-slate-50/80 py-20 dark:bg-slate-950/50">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-            <div>
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-400">
-                Quiénes somos
-              </p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
-                Precisión industrial,
-                <br />
-                visión digital.
-              </h2>
-            </div>
-            <div className="grid gap-5 sm:grid-cols-3">
-              {[
-                ["34", "personas"],
-                ["5 M€", "facturación anual"],
-                ["10", "clientes recurrentes"],
-              ].map(([valor, etiqueta]) => (
-                <div
-                  key={etiqueta}
-                  className="rounded-2xl border bg-background p-5 shadow-sm"
-                >
-                  <p className="text-3xl font-black text-slate-900 dark:text-white">
-                    {valor}
-                  </p>
-                  <p className="mt-1 text-sm text-muted-foreground">{etiqueta}</p>
-                </div>
-              ))}
-            </div>
+      <div className="border-b border-slate-950/15 bg-[#dfff55] py-4 dark:border-white/15">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-8 overflow-hidden px-5 text-xs font-black uppercase tracking-[0.16em] sm:px-8 lg:px-14">
+          <span>34 personas</span>
+          <span className="hidden text-slate-950/40 sm:inline">●</span>
+          <span>8 máquinas</span>
+          <span className="hidden text-slate-950/40 sm:inline">●</span>
+          <span>3 turnos</span>
+          <span className="hidden text-slate-950/40 md:inline">●</span>
+          <span className="hidden md:inline">Desde 1994</span>
+        </div>
+      </div>
+
+      <section id="planta" className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-14 lg:py-28">
+        <div className="grid gap-8 lg:grid-cols-[0.65fr_1.35fr]">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#4e67ff]">
+              Una planta, cuatro frentes
+            </p>
+            <h2 className="mt-4 max-w-md text-4xl font-black tracking-[-0.04em] sm:text-5xl">
+              Todo el flujo, sin perder el hilo.
+            </h2>
           </div>
-          <p className="mt-10 max-w-4xl text-lg leading-8 text-muted-foreground">
-            Somos un taller familiar de mecanizado de precisión situado en
-            Bizkaia. Fabricamos piezas a plano para sectores exigentes y estamos
-            dando el salto desde el papel y Excel hacia una planta conectada,
-            segura y fácil de usar.
+          <p className="max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300 lg:pt-8">
+            La plataforma reúne la información que antes estaba repartida entre
+            hojas, mensajes y papel. Cada equipo trabaja con el mismo contexto.
           </p>
+        </div>
+
+        <div className="mt-12 grid gap-px overflow-hidden border border-slate-950/15 bg-slate-950/15 dark:border-white/15 dark:bg-white/15 md:grid-cols-2 xl:grid-cols-4">
+          {capacidades.map(({ numero, titulo, texto, icono: Icono, clase }) => (
+            <article
+              key={titulo}
+              className={`group min-h-72 p-7 transition-transform duration-300 hover:-translate-y-1 ${clase}`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold tracking-[0.18em] opacity-60">
+                  {numero}
+                </span>
+                <Icono className="h-7 w-7" />
+              </div>
+              <h3 className="mt-20 text-2xl font-black">{titulo}</h3>
+              <p className="mt-3 leading-7 opacity-70">{texto}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="py-20">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <section id="empresa" className="border-y border-slate-950/15 bg-white/55 dark:border-white/15 dark:bg-white/[0.03]">
+        <div className="mx-auto grid max-w-[1440px] lg:grid-cols-2">
+          <div className="flex min-h-[520px] flex-col justify-between border-b border-slate-950/15 p-5 sm:p-8 lg:border-b-0 lg:border-r lg:p-14">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-600 dark:text-orange-400">
-                Experiencia
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff7a45]">
+                Nuestra historia
               </p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
-                Sectores que atendemos
-              </h2>
+              <p className="mt-8 text-[clamp(6rem,17vw,13rem)] font-black leading-none tracking-[-0.08em] text-slate-950 dark:text-white">
+                1994
+              </p>
             </div>
-            <p className="max-w-md text-muted-foreground">
-              Piezas fiables para aplicaciones donde la precisión no admite
-              errores.
+            <p className="max-w-lg text-lg leading-8 text-slate-600 dark:text-slate-300">
+              Empresa familiar de segunda generación. Tradición de taller,
+              tecnología de planta y una misma obsesión: piezas precisas.
             </p>
           </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {sectores.map(({ nombre, descripcion, icono: Icono, color, fondo }) => (
-              <article
-                key={nombre}
-                className="group rounded-2xl border bg-card p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/60 hover:shadow-xl"
+
+          <div className="grid gap-px bg-slate-950/15 dark:bg-white/15 sm:grid-cols-2">
+            {[
+              ["34", "personas"],
+              ["5 M€", "facturación"],
+              ["10", "clientes recurrentes"],
+              ["ISO 9001", "certificación"],
+            ].map(([valor, etiqueta], indice) => (
+              <div
+                key={etiqueta}
+                className={`flex min-h-64 flex-col justify-between p-7 ${
+                  indice === 1
+                    ? "bg-[#4e67ff] text-white"
+                    : "bg-[#f5f3ec] dark:bg-[#101318]"
+                }`}
               >
-                <div className={`inline-flex rounded-xl p-3 ${fondo} ${color}`}>
-                  <Icono className="h-6 w-6" />
+                <CheckCircle2 className="h-6 w-6 opacity-50" />
+                <div>
+                  <p className="text-4xl font-black tracking-tight">{valor}</p>
+                  <p className="mt-2 text-sm uppercase tracking-[0.14em] opacity-60">
+                    {etiqueta}
+                  </p>
                 </div>
-                <h3 className="mt-5 text-xl font-bold">{nombre}</h3>
-                <p className="mt-2 leading-7 text-muted-foreground">
-                  {descripcion}
-                </p>
-              </article>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-slate-950 py-20 text-white">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+      <section id="sectores" className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-14 lg:py-28">
+        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff7a45]">
+              Donde ponemos precisión
+            </p>
+            <h2 className="mt-4 text-4xl font-black tracking-[-0.04em] sm:text-5xl">
+              Sectores exigentes.
+            </h2>
+          </div>
+          <p className="max-w-md text-slate-600 dark:text-slate-300">
+            Componentes fabricados para aplicaciones donde cada tolerancia
+            importa.
+          </p>
+        </div>
+
+        <div className="mt-12 border-y border-slate-950/15 dark:border-white/15">
+          {sectores.map(({ nombre, detalle, icono: Icono }, indice) => (
+            <article
+              key={nombre}
+              className="group grid min-h-28 grid-cols-[auto_1fr_auto] items-center gap-5 border-b border-slate-950/15 py-5 transition-colors last:border-b-0 hover:bg-white/60 dark:border-white/15 dark:hover:bg-white/[0.04] sm:px-5"
+            >
+              <span className="text-xs font-bold text-slate-400">
+                0{indice + 1}
+              </span>
+              <div>
+                <h3 className="text-2xl font-black sm:text-3xl">{nombre}</h3>
+                <p className="mt-1 text-sm text-slate-500">{detalle}</p>
+              </div>
+              <Icono className="h-7 w-7 text-[#4e67ff] transition-transform group-hover:rotate-12" />
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="maquinas" className="bg-slate-950 py-20 text-white lg:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
           <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
             <div>
-              <div className="inline-flex rounded-xl bg-cyan-400/10 p-3 text-cyan-300">
-                <Wrench className="h-7 w-7" />
-              </div>
-              <p className="mt-6 text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#dfff55]">
                 Parque de máquinas
               </p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
-                Tecnología preparada para producir
+              <h2 className="mt-4 text-4xl font-black tracking-[-0.04em] sm:text-5xl">
+                Tecnología con nombre y número.
               </h2>
-              <p className="mt-5 leading-7 text-slate-400">
-                Ocho máquinas CNC y convencionales organizadas para responder a
-                diferentes necesidades de fabricación.
+              <p className="mt-6 max-w-md leading-7 text-slate-400">
+                Ocho equipos CNC y convencionales, organizados para cubrir
+                distintas operaciones de mecanizado.
               </p>
             </div>
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[620px] text-left">
-                  <thead className="border-b border-white/10 text-xs uppercase tracking-wider text-slate-400">
-                    <tr>
-                      <th className="px-5 py-4 font-semibold">Código</th>
-                      <th className="px-5 py-4 font-semibold">Máquina</th>
-                      <th className="px-5 py-4 font-semibold">Año</th>
-                      <th className="px-5 py-4 font-semibold">Coste</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {maquinas.map(([codigo, nombre, año, coste], indice) => (
-                      <tr
-                        key={codigo}
-                        className={indice % 2 === 0 ? "bg-white/[0.025]" : ""}
-                      >
-                        <td className="px-5 py-4 font-bold text-cyan-300">
-                          {codigo}
-                        </td>
-                        <td className="px-5 py-4 text-slate-200">{nombre}</td>
-                        <td className="px-5 py-4 text-slate-400">{año}</td>
-                        <td className="px-5 py-4 font-medium">{coste}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+
+            <div className="grid gap-px bg-white/15 sm:grid-cols-2">
+              {maquinas.map(([codigo, nombre, año], indice) => (
+                <article
+                  key={codigo}
+                  className={`group flex items-center justify-between p-5 transition-colors ${
+                    indice === 0
+                      ? "bg-[#dfff55] text-slate-950"
+                      : "bg-slate-950 hover:bg-white/[0.06]"
+                  }`}
+                >
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] opacity-60">
+                      {codigo}
+                    </p>
+                    <h3 className="mt-2 font-bold">{nombre}</h3>
+                  </div>
+                  <span className="text-sm font-bold opacity-60">{año}</span>
+                </article>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      <section className="relative overflow-hidden py-20">
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600" />
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 text-white lg:flex-row lg:items-center lg:px-8">
+      <section className="bg-[#4e67ff] text-white">
+        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-10 px-5 py-16 sm:px-8 lg:flex-row lg:items-center lg:px-14 lg:py-20">
           <div>
-            <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
-              Toda la planta, en una sola pantalla.
-            </h2>
-            <p className="mt-3 max-w-2xl text-lg text-white/80">
-              Accede con tu usuario y empieza a trabajar con información
-              centralizada y segura.
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-white/60">
+              Siguiente paso
             </p>
+            <h2 className="mt-4 max-w-3xl text-4xl font-black tracking-[-0.04em] sm:text-5xl">
+              La información de planta ya tiene un hogar.
+            </h2>
           </div>
           <Link
             href="/protected"
-            className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-slate-950 shadow-lg transition hover:-translate-y-0.5 hover:bg-cyan-50"
+            className="group inline-flex min-h-14 shrink-0 items-center justify-between gap-10 bg-white px-6 py-4 font-bold text-slate-950 transition hover:bg-[#dfff55]"
           >
             Entrar al panel
-            <ArrowRight className="h-5 w-5" />
+            <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
       </section>

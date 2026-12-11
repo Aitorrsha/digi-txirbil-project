@@ -1,15 +1,27 @@
 import { ThemeSwitcher } from "@/components/theme-switcher";
+import Link from "next/link";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t bg-background">
-      <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-5 px-5 py-8 text-center text-sm text-muted-foreground sm:flex-row sm:text-left lg:px-8">
+    <footer className="border-t border-slate-950/15 bg-[#f5f3ec] dark:border-white/15 dark:bg-[#101318]">
+      <div className="mx-auto grid w-full max-w-[1440px] gap-8 px-5 py-10 sm:px-8 lg:grid-cols-[1fr_auto_auto] lg:items-end lg:px-14">
         <div>
-          <p className="font-semibold text-foreground">TXIRBIL Mecanizados S.L.</p>
-          <p className="mt-1 text-xs">
+          <p className="text-lg font-black">TXIRBIL Mecanizados S.L.</p>
+          <p className="mt-2 text-xs text-slate-500">
             Empresa ficticia creada con fines educativos.
           </p>
         </div>
+        <nav aria-label="Información legal" className="flex flex-wrap gap-5 text-sm font-bold">
+          <Link className="hover:text-[#4e67ff]" href="/legal/aviso-legal">
+            Aviso legal
+          </Link>
+          <Link className="hover:text-[#4e67ff]" href="/legal/privacidad">
+            Privacidad
+          </Link>
+          <Link className="hover:text-[#4e67ff]" href="/legal/cookies">
+            Cookies
+          </Link>
+        </nav>
         <ThemeSwitcher />
       </div>
     </footer>

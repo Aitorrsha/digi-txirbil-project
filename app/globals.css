@@ -64,8 +64,13 @@
   }
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
   body {
     @apply bg-background text-foreground;
+  }
+  ::selection {
+    background: #dfff55;
+    color: #0f172a;
   }
 }
